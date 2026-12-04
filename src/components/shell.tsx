@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
+  ArrowUp,
   Calendar,
   Download,
   Feather,
@@ -160,6 +161,15 @@ export function Shell({ children }: { children: ReactNode }) {
     setOpen(false);
   }, [pathname]);
 
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 360);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -213,6 +223,16 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         ) : null}
         <main className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">{children}</main>
+        {showTop ? (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
+            className="fixed right-5 bottom-5 z-30 inline-flex size-11 items-center justify-center rounded-full border border-primary/40 bg-surface/90 text-primary backdrop-blur-md transition hover:bg-primary hover:text-bg"
+          >
+            <ArrowUp className="size-4" />
+          </button>
+        ) : null}
       </div>
       </div>
     </div>
