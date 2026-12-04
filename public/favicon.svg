@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ASI FOREVER">
+  <rect width="32" height="32" rx="7" fill="#100818"/>
+  <path fill="#D8B4FE" d="M5.5 11.4 15 8.6v15.6L5.5 21.6z"/>
+  <path fill="#F7F0FF" d="M26.5 11.4 17 8.6v15.6l9.5-2.6z"/>
+  <rect x="15.15" y="8.4" width="1.7" height="16.2" fill="#7C3AED"/>
+  <path fill="#7C3AED" d="M21.4 6.8h2.3v8.4l-1.15-1.05L21.4 15.2V6.8z"/>
+</svg>

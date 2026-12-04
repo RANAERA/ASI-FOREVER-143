@@ -1,0 +1,15 @@
+# Render Blueprint. Connect this GitHub repo, then New → Blueprint.
+services:
+  - type: web
+    name: asi-forever
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:render
+    startCommand: node .output/server/index.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: VITE_AUTH_ENABLED
+        value: "false"
