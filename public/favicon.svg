@@ -1,7 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ASI FOREVER">
-  <rect width="32" height="32" rx="7" fill="#100818"/>
-  <path fill="#D8B4FE" d="M5.5 11.4 15 8.6v15.6L5.5 21.6z"/>
-  <path fill="#F7F0FF" d="M26.5 11.4 17 8.6v15.6l9.5-2.6z"/>
-  <rect x="15.15" y="8.4" width="1.7" height="16.2" fill="#7C3AED"/>
-  <path fill="#7C3AED" d="M21.4 6.8h2.3v8.4l-1.15-1.05L21.4 15.2V6.8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3f1f69"/>
+      <stop offset="0.6" stop-color="#1d0d32"/>
+      <stop offset="1" stop-color="#0c0614"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ff"/>
+      <stop offset="1" stop-color="#d8b4fe"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="40%">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="58" y="58" width="396" height="396" rx="64" fill="none" stroke="#d8b4fe" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="70" y="70" width="372" height="372" rx="54" fill="none" stroke="#d8b4fe" stroke-opacity="0.25" stroke-width="1.5"/>
+  <g fill="url(#ink)">
+    <path d="M159.8021978021978 311.5164835164835 157.95604395604397 321.1428571428571H106.0L107.84615384615385 311.5164835164835L121.42857142857143 307.9560439560439L209.51648351648353 142.85714285714283H241.16483516483518L274.65934065934067 307.9560439560439L289.032967032967 311.5164835164835L287.1868131868132 321.1428571428571H214.79120879120882L216.63736263736263 311.5164835164835L234.83516483516485 307.9560439560439L226.79120879120882 262.19780219780216H164.54945054945057L140.28571428571428 307.9560439560439ZM210.83516483516485 173.71428571428567 171.93406593406593 247.69230769230768H224.15384615384616Z"/>
+    <path d="M354.43956043956047 307.9560439560439 376.46153846153845 311.38461538461536 374.7472527472528 321.1428571428571H290.61538461538464L292.32967032967036 311.38461538461536L315.53846153846155 307.9560439560439L342.0439560439561 157.49450549450546L320.02197802197804 153.9340659340659L321.73626373626377 144.30769230769226H406.0L404.28571428571433 153.9340659340659L380.94505494505495 157.49450549450546Z"/>
+  </g>
+  <g transform="translate(256 365.1) scale(15)" fill="#d8b4fe">
+    <path d="M0 -0.3 C-0.6 -1.0 -1.5 -0.2 0 0.9 C1.5 -0.2 0.6 -1.0 0 -0.3Z"/>
+  </g>
 </svg>

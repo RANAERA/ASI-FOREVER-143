@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PageIntro } from "@/components/shell";
 import { useBook, type Memory } from "@/lib/book";
 import { readPhoto } from "@/lib/image";
+import { SEED_MEMORIES } from "@/lib/seed";
 
 export const Route = createFileRoute("/memories")({
   head: () => ({ meta: [{ title: "Memories — ASI FOREVER" }] }),
@@ -162,7 +163,7 @@ function MemoriesPage() {
       <PageIntro
         kicker="Memories"
         title="The photos only we understand"
-        lede="This page starts empty on purpose. Upload a picture, name the day, and it stays in this browser. Use Save in the sidebar if you want a backup."
+        lede="Upload a picture, name the day, and it stays in this browser. Use Save in the sidebar if you want a backup."
       />
       {error ? <p className="mb-4 text-sm text-primary">{error}</p> : null}
       {!open && !editing ? (
@@ -192,12 +193,32 @@ function MemoriesPage() {
         </div>
       ) : null}
       {form}
+      <ul className="mb-5 grid gap-5">
+        {SEED_MEMORIES.map((memory) => (
+          <li key={memory.id} className="overflow-hidden rounded-2xl border border-primary/20 bg-surface">
+            <div className="flex justify-center bg-[#0c0614]">
+              <img
+                src={memory.image}
+                alt={memory.title}
+                className="max-h-[34rem] w-auto max-w-full object-contain"
+              />
+            </div>
+            <div className="px-5 py-5">
+              <p className="text-xs font-medium tracking-widest text-primary uppercase">
+                {memory.when}
+              </p>
+              <h2 className="mt-2 font-display text-3xl leading-tight text-fg">{memory.title}</h2>
+              <p className="mt-3 text-base leading-relaxed text-fg">{memory.story}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
       {book.memories.length === 0 ? (
         <div className="rounded-2xl border border-primary/20 bg-surface px-6 py-10">
-          <p className="font-display text-3xl leading-tight text-fg">Nothing here yet, Jaanu.</p>
+          <p className="font-display text-3xl leading-tight text-fg">Room for more, Jaanu.</p>
           <p className="mt-3 max-w-md text-base leading-relaxed text-muted">
-            The first photo you add becomes the start of the album. A laugh, a street, a plate of
-            food, your face half in frame — all of it counts.
+            The next photo you add joins the album. A laugh, a street, a plate of food, your face
+            half in frame — all of it counts.
           </p>
         </div>
       ) : (

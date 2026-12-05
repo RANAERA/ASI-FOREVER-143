@@ -7,6 +7,7 @@ import {
   Heart,
   Images,
   Infinity as InfinityIcon,
+  Lock,
   Mail,
   Menu,
   MessageSquare,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HeartField } from "@/components/hearts";
+import { useLock } from "@/components/passcode-gate";
 import { normalizeBook, useBook } from "@/lib/book";
 
 type To =
@@ -55,6 +57,7 @@ const NAV: { to: To; label: string; icon: LucideIcon }[] = [
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { book, replaceBook } = useBook();
+  const { lock } = useLock();
   const fileRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<string | null>(null);
 
@@ -147,6 +150,14 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
             }}
           />
         </div>
+        <button
+          type="button"
+          onClick={lock}
+          className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-primary/30 px-3 text-sm text-fg hover:bg-primary/10"
+        >
+          <Lock className="size-4" aria-hidden="true" />
+          Lock the book
+        </button>
         {note ? <p className="px-2 pt-2 text-xs text-primary">{note}</p> : null}
       </div>
     </div>

@@ -20,3 +20,19 @@ If you create a **Web Service** by hand instead of a Blueprint:
 - Build command: `npm install && npm run build:render`
 - Start command: `node .output/server/index.mjs`
 - Environment: `NODE_VERSION` = `22`, `HOST` = `0.0.0.0`, `VITE_AUTH_ENABLED` = `false`
+
+## Lock screen (passcode)
+
+The site opens on a lock screen. The default passcode is **1432**.
+
+To change it, run this once in the project folder, then redeploy:
+
+```
+node scripts/set-passcode.mjs 2580
+```
+
+(4 to 8 digits.) You can also edit the hint and the welcome name in `src/lib/passcode.ts`.
+Changing the passcode locks every phone again, even ones that chose "Keep this phone unlocked".
+
+This is a privacy screen for a personal site, not bank-grade security: the pages are still
+part of the site's files. Do not put anything secret in it.

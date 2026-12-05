@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { PasscodeGate } from "@/components/passcode-gate";
 import { Shell } from "@/components/shell";
 import { BookProvider } from "@/lib/book";
 import appCss from "../styles.css?url";
@@ -19,6 +20,7 @@ export const Route = createRootRoute({
           "ASI FOREVER — a private book of love notes, apologies, quotes, memories, and dates.",
       },
       { name: "theme-color", content: "#2a1544" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -42,9 +44,11 @@ export const Route = createRootRoute({
         <PreviewHostBridge />
         <AuthProvider>
           <BookProvider>
-            <Shell>
-              <Outlet />
-            </Shell>
+            <PasscodeGate>
+              <Shell>
+                <Outlet />
+              </Shell>
+            </PasscodeGate>
           </BookProvider>
         </AuthProvider>
         <Scripts />

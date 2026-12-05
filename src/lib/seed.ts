@@ -49,6 +49,48 @@ export const NOTES: SeedPiece[] = [
     title: "Not beside me",
     body: "Phasli ke hisse, I do not want a love that stands next to my life like a guest. You are in the structure. If I breathe easy, it is because you are part of how I am built. That is not poetry I borrowed. That is the name I use when I tell the truth.",
   },
+  {
+    id: "note-morning",
+    name: "Jaanu",
+    title: "Before the day gets loud",
+    body: "Jaanu, before the phone, before the news, before the list, there is a minute when I look at you and think: I get to do today with her. Everything after that is only logistics.",
+  },
+  {
+    id: "note-tired",
+    name: "Mumma Jaan",
+    title: "When you are tired",
+    body: "Mumma Jaan, you do not have to be the strong one tonight. Put the list down. I will take the thinking of the day, the holding of the day. Just rest where I can see you.",
+  },
+  {
+    id: "note-proud",
+    name: "Janeman",
+    title: "What I am proud of",
+    body: "Janeman, I am proud of the things nobody gave you a medal for. The patience you do not announce. The kindness you do when no one is keeping score. I keep score, quietly, and you are winning.",
+  },
+  {
+    id: "note-fun",
+    name: "Babe",
+    title: "The kind of fun that is only ours",
+    body: "Babe, I can be serious anywhere, but I can only be this ridiculous with you. Thank you for being the one person who is delighted by it instead of embarrassed.",
+  },
+  {
+    id: "note-notice",
+    name: "Huuri",
+    title: "What I notice",
+    body: "Huuri, I notice how you tuck your hair when you are thinking, how you frown at small print, how you hum without knowing. I keep a whole private library of you, and I add to it daily.",
+  },
+  {
+    id: "note-thanks",
+    name: "Meri Jannath",
+    title: "Thank you, plainly",
+    body: "Meri Jannath, thank you for choosing this life with me, flaws included. Thank you for staying when I was hard to love and laughing when I was easy to love. I do not say it enough. Consider this the long version.",
+  },
+  {
+    id: "note-apart",
+    name: "Phasli ke hisse",
+    title: "Even when we are apart",
+    body: "Phasli ke hisse, a room away or a city away, you are the first thought and the last. Distance is only geography. You are still where I live.",
+  },
 ];
 
 export const APOLOGIES: SeedPiece[] = [
@@ -87,6 +129,30 @@ export const APOLOGIES: SeedPiece[] = [
     name: "Meri Jannath",
     title: "For not saying it sooner",
     body: "Meri Jannath, I have loved you out loud less often than I loved you in my head. You should not have to guess the weather inside me. I am sorry for the gap. This book is me refusing to leave it unsaid again.",
+  },
+  {
+    id: "sorry-silence",
+    name: "Janeman",
+    title: "For the silence I called space",
+    body: "Janeman, I went quiet and called it needing space, but to you it felt like a closed door. I should have said: I am upset, I need ten minutes, and I am coming back. I will say that sentence next time.",
+  },
+  {
+    id: "sorry-forgot",
+    name: "Babe",
+    title: "For forgetting what mattered",
+    body: "Babe, I forgot something that mattered to you and tried to make it small. It was not small to you, which means it was not small. I am sorry. I will put it where I cannot miss it, and I will put you first on the list.",
+  },
+  {
+    id: "sorry-leftover",
+    name: "Huuri",
+    title: "For the leftover version of me",
+    body: "Huuri, you got the leftover version of me too many evenings, the tired one who nodded without hearing. You deserve the first version, the one strangers get at nine in the morning. I am sorry. I am fixing the order.",
+  },
+  {
+    id: "sorry-right",
+    name: "Jaanu",
+    title: "For needing to be right",
+    body: "Jaanu, I have won arguments and lost you for an hour, and that is a terrible trade. Being right is cheap. Being close is the thing. I am sorry for every time I forgot which one I was playing for.",
   },
 ];
 
@@ -141,6 +207,91 @@ export const QUOTES: SeedPiece[] = [
     name: "Huuri",
     body: "If I had one more evening, I would not spend it wisely. I would spend it beside you, wasting it perfectly.",
   },
+  {
+    id: "quote-back",
+    name: "Jaanu",
+    body: "Home is not the address. Home is where you say you are back without even looking up.",
+  },
+  {
+    id: "quote-hallway",
+    name: "Meri Jannath",
+    body: "I never needed paradise to be far away. I needed it at the end of the hallway, humming.",
+  },
+  {
+    id: "quote-soft2",
+    name: "Baby",
+    body: "Be as soft with yourself as you are with me. I will be your witness.",
+  },
+  {
+    id: "quote-fall",
+    name: "Babe",
+    body: "I fell in love with you once. Then I fell again on a thousand ordinary days. I stopped counting and kept falling.",
+  },
+  {
+    id: "quote-light",
+    name: "Huuri",
+    body: "Beauty is not what you wear out of the house. It is how the light finds you at home.",
+  },
+  {
+    id: "quote-decision",
+    name: "Janeman",
+    body: "Call it luck and you will be wrong. Luck is an accident. You were my best decision, made again every morning.",
+  },
+  {
+    id: "quote-carry",
+    name: "Mumma Jaan",
+    body: "You carry so much so gently. Let me carry you for a minute.",
+  },
+  {
+    id: "quote-shape",
+    name: "Phasli ke hisse",
+    body: "Take any piece of me away and it will still remember the shape of you.",
+  },
+  {
+    id: "quote-useless",
+    name: "Jaanu",
+    body: "I love you in the loud ways and the useless ones. Mostly the useless ones: the left-on light, the shared silence, the last bite offered.",
+  },
+  {
+    id: "quote-argue",
+    name: "Babe",
+    body: "Even when we disagree, I would rather be in the argument with you than in agreement with anyone else.",
+  },
+  {
+    id: "quote-evening",
+    name: "Huuri",
+    body: "You are the reason an ordinary evening feels like an occasion.",
+  },
+  {
+    id: "quote-brave",
+    name: "Meri Jannath",
+    body: "If I am ever brave, it is because I know where I am returning to.",
+  },
+  {
+    id: "quote-thirty",
+    name: "Baby",
+    body: "I will never be too busy for three small words, or for the thirty seconds it takes to hold you.",
+  },
+  {
+    id: "quote-years",
+    name: "Janeman",
+    body: "Let the years do what they will. I only care who is next to me when they finish.",
+  },
+  {
+    id: "quote-routine",
+    name: "Mumma Jaan",
+    body: "Thank you for the meals made tired, the patience made quiet, the love made routine. Routine is the highest form of devotion.",
+  },
+  {
+    id: "quote-ending",
+    name: "Phasli ke hisse",
+    body: "I am not asking for forever to be dramatic. I am asking because I cannot picture the ending without you in it.",
+  },
+  {
+    id: "quote-peace",
+    name: "Jaanu",
+    body: "My whole peace is a person. I know that is dangerous to say. I say it anyway, and I try to deserve it.",
+  },
 ];
 
 export const PROMISES: SeedPiece[] = [
@@ -179,6 +330,30 @@ export const PROMISES: SeedPiece[] = [
     name: "Meri Jannath",
     title: "I will make home with you, on purpose",
     body: "Meri Jannath, I will not treat the house as a place I rest between ambitions. You are the ambition. I will leave work at the door often enough that you can feel the difference.",
+  },
+  {
+    id: "promise-health",
+    name: "Phasli ke hisse",
+    title: "I will take care of myself too",
+    body: "Phasli ke hisse, I will look after the body and the mind you love. I will sleep, eat, rest, and ask for help. Taking care of me is part of taking care of us.",
+  },
+  {
+    id: "promise-listen",
+    name: "Jaanu",
+    title: "I will hear what you did not say",
+    body: "Jaanu, I will listen to the sentence and also to the pause after it. If you say it is nothing, I will sit nearby until it becomes something I can hold.",
+  },
+  {
+    id: "promise-dreams",
+    name: "Huuri",
+    title: "I will take your dreams seriously",
+    body: "Huuri, your small plans and your huge ones both get a seat at our table. I will not laugh at the idea. I will ask what the first step is, and then I will carry something heavy for it.",
+  },
+  {
+    id: "promise-thanks",
+    name: "Meri Jannath",
+    title: "I will say thank you, out loud",
+    body: "Meri Jannath, I will thank you for the ordinary things: the meal, the call, the patience. A marriage should not run on assumptions. I will say it until it is a habit, and then say it again.",
   },
 ];
 
@@ -233,6 +408,81 @@ export const REASONS: SeedPiece[] = [
     name: "Babe",
     body: "Because you still look pleased when I walk in, and I do not take that as owed.",
   },
+  {
+    id: "reason-11",
+    name: "Janeman",
+    body: "Because you make the plainest Tuesday feel like it was planned for me.",
+  },
+  {
+    id: "reason-12",
+    name: "Jaanu",
+    body: "Because you are the first person I want to tell when something good happens, and the first when something goes wrong.",
+  },
+  {
+    id: "reason-13",
+    name: "Baby",
+    body: "Because you forgive faster than I deserve and remember kindness longer than you remember mistakes.",
+  },
+  {
+    id: "reason-14",
+    name: "Mumma Jaan",
+    body: "Because you notice when I have not eaten, not slept, not said what is wrong.",
+  },
+  {
+    id: "reason-15",
+    name: "Huuri",
+    body: "Because your smile arrives in stages, and I have learned to love every one.",
+  },
+  {
+    id: "reason-16",
+    name: "Meri Jannath",
+    body: "Because with you, silence is company, not absence.",
+  },
+  {
+    id: "reason-17",
+    name: "Babe",
+    body: "Because you can argue with me and still hand me water.",
+  },
+  {
+    id: "reason-18",
+    name: "Phasli ke hisse",
+    body: "Because you make me want to be better, not impressive. Better.",
+  },
+  {
+    id: "reason-19",
+    name: "Jaanu",
+    body: "Because you are brave in the small ways nobody sees.",
+  },
+  {
+    id: "reason-20",
+    name: "Janeman",
+    body: "Because home is a person, and you were the person.",
+  },
+  {
+    id: "reason-21",
+    name: "Baby",
+    body: "Because you laugh at my joke after the third telling.",
+  },
+  {
+    id: "reason-22",
+    name: "Babe",
+    body: "Because you dance in the kitchen like nobody is watching, and I am always watching.",
+  },
+  {
+    id: "reason-23",
+    name: "Mumma Jaan",
+    body: "Because your quiet effort holds this house up, and you never ask for credit.",
+  },
+  {
+    id: "reason-24",
+    name: "Huuri",
+    body: "Because your eyes tell me the truth before your mouth does.",
+  },
+  {
+    id: "reason-25",
+    name: "Meri Jannath",
+    body: "Because I would choose you again in every version of this life.",
+  },
 ];
 
 export const LITTLE: SeedPiece[] = [
@@ -284,6 +534,42 @@ export const LITTLE: SeedPiece[] = [
     title: "Sitting without talking",
     body: "We can share a sofa and a silence and it does not feel like a problem to solve. Phasli ke hisse, that quiet is how I know we are real.",
   },
+  {
+    id: "little-9",
+    name: "Jaanu",
+    title: "You steal my side of the blanket",
+    body: "And I let you. Jaanu, it is a tiny theft I would sign a lifetime of paperwork to allow.",
+  },
+  {
+    id: "little-10",
+    name: "Baby",
+    title: "The way you check my face when I come in",
+    body: "Baby, in half a second you know whether the day was kind to me. No one else reads me that fast. No one else bothers.",
+  },
+  {
+    id: "little-11",
+    name: "Babe",
+    title: "Your singing in the car",
+    body: "Babe, you are off key and fully committed, which is the best kind of music. It is perfect for exactly one listener.",
+  },
+  {
+    id: "little-12",
+    name: "Huuri",
+    title: "Your hand finding mine in a crowd",
+    body: "Huuri, you never announce it. Your fingers just arrive. That is how I know whose I am.",
+  },
+  {
+    id: "little-13",
+    name: "Janeman",
+    title: "The unfinished tea",
+    body: "Janeman, the half cup left on the counter, still warm, means you were just here. I get a little sentimental about that.",
+  },
+  {
+    id: "little-14",
+    name: "Mumma Jaan",
+    title: "Your did you eat",
+    body: "Mumma Jaan, the most ordinary question in the world, and the one that tells me I am looked after. Yes, I ate. Thank you for asking anyway.",
+  },
 ];
 
 export const LETTERS: SeedPiece[] = [
@@ -298,6 +584,18 @@ export const LETTERS: SeedPiece[] = [
     name: "Meri Jannath",
     title: "A letter for an ordinary morning",
     body: "Meri Jannath,\n\nNothing grand is happening today and I still wanted you to have a page. The grand days get photographs. The plain ones are where I actually love you — while the kettle works, while you look for your other shoe, while I pretend I am not watching.\n\nJaanu, thank you for building a life that does not need an audience. Baby, I will kiss you even if we are already late. Babe, I will take the joke. Huuri, I will look at you like the morning is allowed to be stunned. Janeman, I choose this life again before breakfast, which is earlier than most of my bravery.\n\nMumma Jaan, if you spend yourself on everyone else before noon, leave a little. I want to be cared for by you, and I want to return it before the evening steals the chance.\n\nPhasli ke hisse, walk through the day knowing you are spoken for. Not owned. Chosen. Repeatedly. Including today, which will look like nothing, and which I am treating as enough.\n\nGo. I will see you in the small hours of the same day.\n\nYours.",
+  },
+  {
+    id: "letter-3",
+    name: "Janeman",
+    title: "A letter for a week that was too long",
+    body: "Janeman,\n\nThis week asked a lot of you, and I saw it. I saw it in how quiet you got, in how often you said you were fine. You do not have to be fine for me. You can be tired, scared, and annoyed all before lunch.\n\nJaanu, I am not going to fix you. I am going to sit in the weather with you. Baby, let me carry the heavy bag. Babe, we will laugh again, and I promise to try first. Huuri, you are no less beautiful tired. Meri Jannath, some weeks are only weeks, and they pass. Mumma Jaan, tonight let me be the one who asks if you ate.\n\nPhasli ke hisse, whatever tomorrow asks, it asks both of us. I am here before it knocks.\n\nYours, all week and after.",
+  },
+  {
+    id: "letter-4",
+    name: "Huuri",
+    title: "A letter for your birthday, or any day that needs one",
+    body: "Huuri,\n\nBirthdays count years, but I do not measure you in years. I measure you in the number of times you made a hard day soft. By that count you are older than the stars and younger than the first morning.\n\nJaanu, thank you for being born, and for being brave enough to be loved. Meri Jannath, I wish you a year where nothing asks you to shrink. Baby, I wish you rest. Babe, I wish you trouble only of the fun kind. Janeman, I wish you every wish. Mumma Jaan, I wish you to be looked after the way you look after everyone else.\n\nPhasli ke hisse, if I could give you one thing it would be the view from where I stand, so you could see what I see when I look at you.\n\nHappy every day. Yours, and still learning how.",
   },
 ];
 
@@ -321,6 +619,31 @@ export const FOREVER_LINES: SeedPiece[] = [
     id: "forever-4",
     name: "Meri Jannath",
     body: "Whatever the years take, they do not get to take the way I say your names.",
+  },
+  {
+    id: "forever-5",
+    name: "Baby",
+    body: "When the years have turned everything grey, I will still look for the one who laughed at the wrong moment and made it the right one.",
+  },
+  {
+    id: "forever-6",
+    name: "Babe",
+    body: "I will keep the jokes alive until neither of us remembers the punchline, and then I will tell them again.",
+  },
+  {
+    id: "forever-7",
+    name: "Huuri",
+    body: "I want to be old with you, arguing about nothing, certain of everything that matters.",
+  },
+  {
+    id: "forever-8",
+    name: "Mumma Jaan",
+    body: "Wherever the years take us, I want to arrive with you, tired, laughing, holding the same bag.",
+  },
+  {
+    id: "forever-9",
+    name: "Janeman",
+    body: "I will keep choosing you when it is easy and when it is inconvenient. The inconvenient days are where the choosing counts.",
   },
 ];
 
@@ -399,5 +722,48 @@ export const DATE_WISHES: { id: string; title: string; note: string; name: PetNa
     name: "Meri Jannath",
     title: "A table we have to dress up for",
     note: "Once in a while I want the small ceremony. A chair pulled out. You, looked at, on purpose, for a whole meal.",
+  },
+  {
+    id: "wish-stars",
+    name: "Phasli ke hisse",
+    title: "A rooftop, a blanket, and no signal",
+    note: "Lie back and name the constellations wrong on purpose. Nothing is urgent. Only the sky and your shoulder.",
+  },
+  {
+    id: "wish-cook",
+    name: "Mumma Jaan",
+    title: "Cooking together, badly",
+    note: "We pick a recipe too ambitious for us. You supervise, I burn something, and we eat it anyway with the kitchen in ruins.",
+  },
+  {
+    id: "wish-photos",
+    name: "Baby",
+    title: "A day of photos with no posing",
+    note: "I take pictures of you mid-laugh, mid-sentence, mid-anything. Not for anyone else. For the album of us that nobody sees.",
+  },
+  {
+    id: "wish-walk",
+    name: "Janeman",
+    title: "A slow evening walk with no destination",
+    note: "We walk until we are lost enough to be pleased about it, find tea somewhere, and decide we live there now.",
+  },
+];
+
+export type SeedMemory = {
+  id: string;
+  title: string;
+  when: string;
+  story: string;
+  image: string;
+};
+
+export const SEED_MEMORIES: SeedMemory[] = [
+  {
+    id: "memory-rose-heart",
+    title: "The rose that became a heart",
+    when: "Kept for you",
+    story:
+      "A rose, kept long after it bloomed, and a heart made from its petals. Some things do not fade. They only change shape, and stay.",
+    image: "/memories/dried-rose-heart.jpg",
   },
 ];
