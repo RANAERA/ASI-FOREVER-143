@@ -56,7 +56,7 @@ function OpenWhenPage() {
             <input
               value={label}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder='e.g. "you miss me" or "you can\'t sleep"'
+              placeholder={'e.g. "you miss me" or "you can\'t sleep"'}
               className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
               required
             />
