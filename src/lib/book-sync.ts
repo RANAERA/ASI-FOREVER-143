@@ -23,7 +23,43 @@ export type SyncPayload = {
 
 type Sql = Awaited<ReturnType<typeof getSql>>;
 
+// Create the tables on first use if the deploy-time migration did not run
+// (idempotent, so it is safe alongside migrations/0002_shared_book.sql).
+let schemaReady: Promise<void> | undefined;
+
+function ensureSchema(sql: Sql): Promise<void> {
+  schemaReady ??= (async () => {
+    await sql`
+      CREATE TABLE IF NOT EXISTS shared_books (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL DEFAULT '{}'::jsonb,
+        version INTEGER NOT NULL DEFAULT 1,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS book_activity (
+        id TEXT PRIMARY KEY,
+        book_id TEXT NOT NULL REFERENCES shared_books(id) ON DELETE CASCADE,
+        actor TEXT NOT NULL,
+        action TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE INDEX IF NOT EXISTS book_activity_book_created_idx
+      ON book_activity (book_id, created_at DESC)
+    `;
+  })().catch((err) => {
+    schemaReady = undefined;
+    throw err;
+  });
+  return schemaReady;
+}
+
 async function ensureBook(sql: Sql) {
+  await ensureSchema(sql);
   await sql`
     INSERT INTO shared_books (id, data, version)
     VALUES (${BOOK_ID}, '{}'::jsonb, 1)
@@ -71,6 +107,7 @@ export const fetchSharedBook = createServerFn({ method: "GET" }).handler(
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unknown error";
+      console.error("[book-sync] failed:", err);
       return { ok: false, reason: message };
     }
   },
@@ -169,6 +206,7 @@ export const pushSharedBook = createServerFn({ method: "POST" }).handler(
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unknown error";
+      console.error("[book-sync] failed:", err);
       return { ok: false, reason: message };
     }
   },
@@ -209,6 +247,7 @@ export const fetchActivity = createServerFn({ method: "GET" }).handler(
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unknown error";
+      console.error("[book-sync] failed:", err);
       return { ok: false, reason: message };
     }
   },
