@@ -466,7 +466,7 @@ export function BookProvider({ children }: { children: ReactNode }) {
     async (next: UserBook, summary: string, action = "update") => {
       setSyncStatus("syncing");
       try {
-        const { pushSharedBook } = await import("@/lib/book-sync.server");
+        const { pushSharedBook } = await import("@/lib/book-sync");
         const result = await pushSharedBook({
           data: next,
           version: versionRef.current,
@@ -526,7 +526,7 @@ export function BookProvider({ children }: { children: ReactNode }) {
   const pullFromServer = useCallback(async () => {
     setSyncStatus("syncing");
     try {
-      const { fetchSharedBook, fetchActivity } = await import("@/lib/book-sync.server");
+      const { fetchSharedBook, fetchActivity } = await import("@/lib/book-sync");
       const [bookResult, activityResult] = await Promise.all([
         fetchSharedBook(),
         fetchActivity({ limit: 80 }),
@@ -644,7 +644,7 @@ export function BookProvider({ children }: { children: ReactNode }) {
 
   const refreshActivity = useCallback(async () => {
     try {
-      const { fetchActivity } = await import("@/lib/book-sync.server");
+      const { fetchActivity } = await import("@/lib/book-sync");
       const result = await fetchActivity({ limit: 80 });
       if (result.ok) {
         setActivity((prev) => {
