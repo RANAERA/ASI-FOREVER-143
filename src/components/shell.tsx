@@ -1,9 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowUp,
+  Bell,
+  BookOpen,
   Calendar,
   Download,
   Feather,
+  Gift,
   Heart,
   Images,
   Infinity as InfinityIcon,
@@ -11,11 +14,15 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Mic,
   Moon,
   PenLine,
   Quote,
   Shield,
   Sparkles,
+  Star,
+  Ticket,
+  Timer,
   Upload,
   X,
   type LucideIcon,
@@ -37,7 +44,16 @@ type To =
   | "/letters"
   | "/memories"
   | "/dates"
-  | "/forever";
+  | "/forever"
+  | "/open-when"
+  | "/wins"
+  | "/coupons"
+  | "/daily"
+  | "/voices"
+  | "/countdown"
+  | "/favorites"
+  | "/dua"
+  | "/whats-new";
 
 const NAV: { to: To; label: string; icon: LucideIcon }[] = [
   { to: "/", label: "For You", icon: Heart },
@@ -52,11 +68,20 @@ const NAV: { to: To; label: string; icon: LucideIcon }[] = [
   { to: "/memories", label: "Memories", icon: Images },
   { to: "/dates", label: "Dates", icon: Calendar },
   { to: "/forever", label: "Forever", icon: InfinityIcon },
+  { to: "/open-when", label: "Open when…", icon: Mail },
+  { to: "/wins", label: "Her little wins", icon: Star },
+  { to: "/coupons", label: "Coupons", icon: Ticket },
+  { to: "/daily", label: "Daily surprise", icon: Gift },
+  { to: "/voices", label: "Voice notes", icon: Mic },
+  { to: "/countdown", label: "Countdown", icon: Timer },
+  { to: "/favorites", label: "Her favorites", icon: Heart },
+  { to: "/dua", label: "Dua for her", icon: BookOpen },
+  { to: "/whats-new", label: "What's new", icon: Bell },
 ];
 
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { book, replaceBook } = useBook();
+  const { book, replaceBook, syncStatus, forceSync, unreadCount } = useBook();
   const { lock } = useLock();
   const fileRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -69,7 +94,7 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
     a.download = "for-jaanu-book.json";
     a.click();
     URL.revokeObjectURL(url);
-    setNote("Saved a copy of everything you added.");
+    setNote("Saved a copy of everything. Share this file with her so she sees your latest notes, or import her file to see hers.");
   };
 
   const onImport = async (file: File | undefined) => {
@@ -96,6 +121,7 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
           {NAV.map((item) => {
             const active = pathname === item.to;
             const Icon = item.icon;
+            const badge = item.to === "/whats-new" && unreadCount > 0 ? unreadCount : 0;
             return (
               <li key={item.to}>
                 <Link
@@ -108,8 +134,20 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
                       : "text-muted hover:bg-primary/20 hover:text-fg")
                   }
                 >
-                  <Icon className={active ? "size-4 text-primary" : "size-4"} aria-hidden="true" />
-                  {item.label}
+                  <span className="relative">
+                    <Icon className={active ? "size-4 text-primary" : "size-4"} aria-hidden="true" />
+                    {badge > 0 ? (
+                      <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-semibold text-primary-foreground">
+                        {badge > 99 ? "99+" : badge}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="flex-1">{item.label}</span>
+                  {badge > 0 ? (
+                    <span className="rounded-full bg-primary/20 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                      new
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             );
@@ -118,7 +156,23 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="border-t border-primary/20 px-3 py-4">
         <p className="px-2 pb-2 text-xs leading-relaxed text-muted">
-          Photos and pages you add stay in this browser. Keep a copy if you switch phones.
+          Changes sync between both of you when the site is online. You can still Save / Open a backup.
+        </p>
+        <p className="px-2 pb-2 text-[11px] text-muted">
+          Sync:{" "}
+          <span className="text-primary">
+            {syncStatus === "ok"
+              ? "connected"
+              : syncStatus === "syncing"
+                ? "syncing…"
+                : syncStatus === "offline"
+                  ? "offline"
+                  : syncStatus}
+          </span>
+          {" · "}
+          <button type="button" onClick={() => void forceSync()} className="underline decoration-primary/40">
+            Sync now
+          </button>
         </p>
         <div className="flex gap-2">
           <button

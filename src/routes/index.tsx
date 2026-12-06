@@ -1,13 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
+  Bell,
+  BookOpen,
   Calendar,
   Feather,
+  Gift,
   Heart,
   Images,
   Infinity as InfinityIcon,
   Mail,
   MessageSquare,
+  Mic,
   Moon,
   PenLine,
   Plus,
@@ -16,6 +20,9 @@ import {
   Shield,
   Smartphone,
   Sparkles,
+  Star,
+  Ticket,
+  Timer,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -39,7 +46,16 @@ type ContentRoute =
   | "/letters"
   | "/memories"
   | "/dates"
-  | "/forever";
+  | "/forever"
+  | "/open-when"
+  | "/wins"
+  | "/coupons"
+  | "/daily"
+  | "/voices"
+  | "/countdown"
+  | "/favorites"
+  | "/dua"
+  | "/whats-new";
 
 const CONTENTS: {
   to: ContentRoute;
@@ -58,6 +74,15 @@ const CONTENTS: {
   { to: "/memories", label: "Memories", line: "Add the photos only we understand", icon: Images },
   { to: "/dates", label: "Dates", line: "The ones we had, and the ones I want", icon: Calendar },
   { to: "/forever", label: "Forever", line: "A vow, said again without a crowd", icon: InfinityIcon },
+  { to: "/open-when", label: "Open when…", line: "Envelopes for the hard and soft hours", icon: Mail },
+  { to: "/wins", label: "Her little wins", line: "Pride that has a home", icon: Star },
+  { to: "/coupons", label: "Coupons", line: "Redeemable hugs, dinners, and more", icon: Ticket },
+  { to: "/daily", label: "Daily surprise", line: "One new note every day", icon: Gift },
+  { to: "/voices", label: "Voice notes", line: "Your actual voice saying the soft things", icon: Mic },
+  { to: "/countdown", label: "Countdown", line: "Days together & dates that matter", icon: Timer },
+  { to: "/favorites", label: "Her favorites", line: "The lines she hearts", icon: Heart },
+  { to: "/dua", label: "Dua for her", line: "Short and personal, if it suits you both", icon: BookOpen },
+  { to: "/whats-new", label: "What's new", line: "See what either of you changed", icon: Bell },
 ];
 
 const QUICK_KINDS: { value: Kind; label: string; to: ContentRoute }[] = [
@@ -82,7 +107,7 @@ function NameCycle() {
 }
 
 function Home() {
-  const { book, ready, addEntry } = useBook();
+  const { book, ready, addEntry, unreadCount } = useBook();
   const [whisperIdx, setWhisperIdx] = useState(0);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickKind, setQuickKind] = useState<Kind>("note");
@@ -135,7 +160,24 @@ function Home() {
   };
 
   const totalChapters = CONTENTS.length;
-  const totalAdded = book.entries.length + book.memories.length + book.dates.length;
+  const totalAdded =
+    book.entries.length +
+    book.memories.length +
+    book.dates.length +
+    book.littleWins.length +
+    book.openWhens.length +
+    book.coupons.length +
+    book.voiceNotes.length +
+    book.specialDates.length +
+    book.duas.length;
+
+  const daysTogether = useMemo(() => {
+    if (!book.startDate) return null;
+    const start = new Date(book.startDate + "T00:00:00");
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.floor((now.getTime() - start.getTime()) / 86400000));
+  }, [book.startDate]);
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -178,6 +220,39 @@ function Home() {
           </a>
         </div>
       </div>
+
+      {daysTogether !== null && (
+        <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/5 px-4 py-3 text-center">
+          <p className="text-xs font-medium tracking-widest text-primary uppercase">Days together</p>
+          <p className="mt-1 font-display text-3xl text-foreground">{daysTogether}</p>
+          <Link
+            to="/countdown"
+            className="mt-1 inline-block text-xs text-primary underline underline-offset-4"
+          >
+            Countdowns & special dates
+          </Link>
+        </div>
+      )}
+
+      {unreadCount > 0 && (
+        <Link
+          to="/whats-new"
+          className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 transition hover:bg-primary/15"
+        >
+          <span className="flex items-center gap-3">
+            <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+            <span>
+              <span className="block text-sm font-medium text-fg">
+                {unreadCount === 1 ? "1 new change" : `${unreadCount} new changes`}
+              </span>
+              <span className="block text-xs text-muted">Tap to see what&apos;s new</span>
+            </span>
+          </span>
+          <ArrowUpRight className="size-4 text-primary" aria-hidden="true" />
+        </Link>
+      )}
 
       {savedBanner ? (
         <div className="mt-4 flex items-center justify-between rounded-2xl border border-primary/30 bg-surface px-4 py-3 text-sm text-fg">
@@ -353,6 +428,7 @@ function Home() {
       <ol className="mt-4 border-t border-primary/20">
         {CONTENTS.map((item, index) => {
           const Icon = item.icon;
+          const showBadge = item.to === "/whats-new" && unreadCount > 0;
           return (
             <li key={item.to} className="border-b border-primary/20">
               <Link
@@ -360,12 +436,22 @@ function Home() {
                 className="group flex min-h-16 items-center justify-between gap-4 py-4 transition hover:bg-primary/5"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/25 bg-surface text-primary transition group-hover:border-primary/60 group-hover:bg-primary/15">
+                  <span className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-primary/25 bg-surface text-primary transition group-hover:border-primary/60 group-hover:bg-primary/15">
                     <Icon className="size-4" aria-hidden="true" />
+                    {showBadge ? (
+                      <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                        {unreadCount > 99 ? "99+" : unreadCount}
+                      </span>
+                    ) : null}
                   </span>
                   <span>
-                    <span className="block font-display text-2xl leading-tight text-fg sm:text-3xl">
+                    <span className="flex items-center gap-2 font-display text-2xl leading-tight text-fg sm:text-3xl">
                       {item.label}
+                      {showBadge ? (
+                        <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium tracking-wide text-primary">
+                          new
+                        </span>
+                      ) : null}
                     </span>
                     <span className="mt-0.5 block text-sm text-muted">{item.line}</span>
                   </span>

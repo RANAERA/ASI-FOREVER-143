@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Heart, Pencil, Plus, Trash2 } from "lucide-react";
 import { PageIntro } from "@/components/shell";
 import { useBook } from "@/lib/book";
 import { PET_NAMES, type Kind, type PetName, type SeedPiece } from "@/lib/names";
@@ -157,7 +157,7 @@ export function EntryBoard({
   variant?: "card" | "quote" | "letter" | "reason";
   addLabel: string;
 }) {
-  const { book, ready, addEntry, updateEntry, removeEntry } = useBook();
+  const { book, ready, addEntry, updateEntry, removeEntry, toggleFavorite } = useBook();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
@@ -212,6 +212,19 @@ export function EntryBoard({
                     name={item.name}
                     index={undefined}
                   >
+                    <div className="mt-3 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(item.id)}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-muted hover:text-primary"
+                        aria-label={book.favorites.includes(item.id) ? "Unfavorite" : "Favorite"}
+                      >
+                        <Heart
+                          className={`size-4 ${book.favorites.includes(item.id) ? "fill-primary text-primary" : ""}`}
+                        />
+                        {book.favorites.includes(item.id) ? "Favorited" : "Favorite"}
+                      </button>
+                    </div>
                     <OwnedActions
                       onEdit={() => setEditing(item.id)}
                       pending={pending === item.id}

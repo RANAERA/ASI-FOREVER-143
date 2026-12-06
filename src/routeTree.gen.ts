@@ -11,16 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApologiesRouteImport } from './routes/apologies'
+import { Route as CountdownRouteImport } from './routes/countdown'
+import { Route as CouponsRouteImport } from './routes/coupons'
+import { Route as DailyRouteImport } from './routes/daily'
 import { Route as DatesRouteImport } from './routes/dates'
+import { Route as DuaRouteImport } from './routes/dua'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as ForeverRouteImport } from './routes/forever'
 import { Route as LettersRouteImport } from './routes/letters'
 import { Route as LittleRouteImport } from './routes/little'
 import { Route as MemoriesRouteImport } from './routes/memories'
 import { Route as NamesRouteImport } from './routes/names'
 import { Route as NotesRouteImport } from './routes/notes'
+import { Route as OpenWhenRouteImport } from './routes/open-when'
 import { Route as PromisesRouteImport } from './routes/promises'
 import { Route as QuotesRouteImport } from './routes/quotes'
 import { Route as ReasonsRouteImport } from './routes/reasons'
+import { Route as VoicesRouteImport } from './routes/voices'
+import { Route as WinsRouteImport } from './routes/wins'
+import { Route as WhatsNewRouteImport } from './routes/whats-new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,9 +41,34 @@ const ApologiesRoute = ApologiesRouteImport.update({
   path: '/apologies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CountdownRoute = CountdownRouteImport.update({
+  id: '/countdown',
+  path: '/countdown',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CouponsRoute = CouponsRouteImport.update({
+  id: '/coupons',
+  path: '/coupons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DailyRoute = DailyRouteImport.update({
+  id: '/daily',
+  path: '/daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DatesRoute = DatesRouteImport.update({
   id: '/dates',
   path: '/dates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuaRoute = DuaRouteImport.update({
+  id: '/dua',
+  path: '/dua',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForeverRoute = ForeverRouteImport.update({
@@ -67,6 +101,11 @@ const NotesRoute = NotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpenWhenRoute = OpenWhenRouteImport.update({
+  id: '/open-when',
+  path: '/open-when',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PromisesRoute = PromisesRouteImport.update({
   id: '/promises',
   path: '/promises',
@@ -82,108 +121,186 @@ const ReasonsRoute = ReasonsRouteImport.update({
   path: '/reasons',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VoicesRoute = VoicesRouteImport.update({
+  id: '/voices',
+  path: '/voices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WinsRoute = WinsRouteImport.update({
+  id: '/wins',
+  path: '/wins',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsNewRoute = WhatsNewRouteImport.update({
+  id: '/whats-new',
+  path: '/whats-new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apologies': typeof ApologiesRoute
+  '/countdown': typeof CountdownRoute
+  '/coupons': typeof CouponsRoute
+  '/daily': typeof DailyRoute
   '/dates': typeof DatesRoute
+  '/dua': typeof DuaRoute
+  '/favorites': typeof FavoritesRoute
   '/forever': typeof ForeverRoute
   '/letters': typeof LettersRoute
   '/little': typeof LittleRoute
   '/memories': typeof MemoriesRoute
   '/names': typeof NamesRoute
   '/notes': typeof NotesRoute
+  '/open-when': typeof OpenWhenRoute
   '/promises': typeof PromisesRoute
   '/quotes': typeof QuotesRoute
   '/reasons': typeof ReasonsRoute
+  '/voices': typeof VoicesRoute
+  '/wins': typeof WinsRoute
+  '/whats-new': typeof WhatsNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apologies': typeof ApologiesRoute
+  '/countdown': typeof CountdownRoute
+  '/coupons': typeof CouponsRoute
+  '/daily': typeof DailyRoute
   '/dates': typeof DatesRoute
+  '/dua': typeof DuaRoute
+  '/favorites': typeof FavoritesRoute
   '/forever': typeof ForeverRoute
   '/letters': typeof LettersRoute
   '/little': typeof LittleRoute
   '/memories': typeof MemoriesRoute
   '/names': typeof NamesRoute
   '/notes': typeof NotesRoute
+  '/open-when': typeof OpenWhenRoute
   '/promises': typeof PromisesRoute
   '/quotes': typeof QuotesRoute
   '/reasons': typeof ReasonsRoute
+  '/voices': typeof VoicesRoute
+  '/wins': typeof WinsRoute
+  '/whats-new': typeof WhatsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/apologies': typeof ApologiesRoute
+  '/countdown': typeof CountdownRoute
+  '/coupons': typeof CouponsRoute
+  '/daily': typeof DailyRoute
   '/dates': typeof DatesRoute
+  '/dua': typeof DuaRoute
+  '/favorites': typeof FavoritesRoute
   '/forever': typeof ForeverRoute
   '/letters': typeof LettersRoute
   '/little': typeof LittleRoute
   '/memories': typeof MemoriesRoute
   '/names': typeof NamesRoute
   '/notes': typeof NotesRoute
+  '/open-when': typeof OpenWhenRoute
   '/promises': typeof PromisesRoute
   '/quotes': typeof QuotesRoute
   '/reasons': typeof ReasonsRoute
+  '/voices': typeof VoicesRoute
+  '/wins': typeof WinsRoute
+  '/whats-new': typeof WhatsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/apologies'
+    | '/countdown'
+    | '/coupons'
+    | '/daily'
     | '/dates'
+    | '/dua'
+    | '/favorites'
     | '/forever'
     | '/letters'
     | '/little'
     | '/memories'
     | '/names'
     | '/notes'
+    | '/open-when'
     | '/promises'
     | '/quotes'
     | '/reasons'
+    | '/voices'
+    | '/wins'
+    | '/whats-new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/apologies'
+    | '/countdown'
+    | '/coupons'
+    | '/daily'
     | '/dates'
+    | '/dua'
+    | '/favorites'
     | '/forever'
     | '/letters'
     | '/little'
     | '/memories'
     | '/names'
     | '/notes'
+    | '/open-when'
     | '/promises'
     | '/quotes'
     | '/reasons'
+    | '/voices'
+    | '/wins'
+    | '/whats-new'
   id:
     | '__root__'
     | '/'
     | '/apologies'
+    | '/countdown'
+    | '/coupons'
+    | '/daily'
     | '/dates'
+    | '/dua'
+    | '/favorites'
     | '/forever'
     | '/letters'
     | '/little'
     | '/memories'
     | '/names'
     | '/notes'
+    | '/open-when'
     | '/promises'
     | '/quotes'
     | '/reasons'
+    | '/voices'
+    | '/wins'
+    | '/whats-new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApologiesRoute: typeof ApologiesRoute
+  CountdownRoute: typeof CountdownRoute
+  CouponsRoute: typeof CouponsRoute
+  DailyRoute: typeof DailyRoute
   DatesRoute: typeof DatesRoute
+  DuaRoute: typeof DuaRoute
+  FavoritesRoute: typeof FavoritesRoute
   ForeverRoute: typeof ForeverRoute
   LettersRoute: typeof LettersRoute
   LittleRoute: typeof LittleRoute
   MemoriesRoute: typeof MemoriesRoute
   NamesRoute: typeof NamesRoute
   NotesRoute: typeof NotesRoute
+  OpenWhenRoute: typeof OpenWhenRoute
   PromisesRoute: typeof PromisesRoute
   QuotesRoute: typeof QuotesRoute
   ReasonsRoute: typeof ReasonsRoute
+  VoicesRoute: typeof VoicesRoute
+  WinsRoute: typeof WinsRoute
+  WhatsNewRoute: typeof WhatsNewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -202,11 +319,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApologiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/countdown': {
+      id: '/countdown'
+      path: '/countdown'
+      fullPath: '/countdown'
+      preLoaderRoute: typeof CountdownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coupons': {
+      id: '/coupons'
+      path: '/coupons'
+      fullPath: '/coupons'
+      preLoaderRoute: typeof CouponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daily': {
+      id: '/daily'
+      path: '/daily'
+      fullPath: '/daily'
+      preLoaderRoute: typeof DailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dates': {
       id: '/dates'
       path: '/dates'
       fullPath: '/dates'
       preLoaderRoute: typeof DatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dua': {
+      id: '/dua'
+      path: '/dua'
+      fullPath: '/dua'
+      preLoaderRoute: typeof DuaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forever': {
@@ -251,6 +403,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/open-when': {
+      id: '/open-when'
+      path: '/open-when'
+      fullPath: '/open-when'
+      preLoaderRoute: typeof OpenWhenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/promises': {
       id: '/promises'
       path: '/promises'
@@ -272,22 +431,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReasonsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/voices': {
+      id: '/voices'
+      path: '/voices'
+      fullPath: '/voices'
+      preLoaderRoute: typeof VoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wins': {
+      id: '/wins'
+      path: '/wins'
+      fullPath: '/wins'
+      preLoaderRoute: typeof WinsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whats-new': {
+      id: '/whats-new'
+      path: '/whats-new'
+      fullPath: '/whats-new'
+      preLoaderRoute: typeof WhatsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApologiesRoute: ApologiesRoute,
+  CountdownRoute: CountdownRoute,
+  CouponsRoute: CouponsRoute,
+  DailyRoute: DailyRoute,
   DatesRoute: DatesRoute,
+  DuaRoute: DuaRoute,
+  FavoritesRoute: FavoritesRoute,
   ForeverRoute: ForeverRoute,
   LettersRoute: LettersRoute,
   LittleRoute: LittleRoute,
   MemoriesRoute: MemoriesRoute,
   NamesRoute: NamesRoute,
   NotesRoute: NotesRoute,
+  OpenWhenRoute: OpenWhenRoute,
   PromisesRoute: PromisesRoute,
   QuotesRoute: QuotesRoute,
   ReasonsRoute: ReasonsRoute,
+  VoicesRoute: VoicesRoute,
+  WinsRoute: WinsRoute,
+  WhatsNewRoute: WhatsNewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
